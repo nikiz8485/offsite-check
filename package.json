@@ -1,6 +1,6 @@
 {
   "name": "offsite-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "List third-party hosts a static site build loads resources from; fail CI on new ones.",
   "type": "module",
   "bin": { "offsite-check": "bin/offsite-check.js" },

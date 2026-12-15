@@ -41,17 +41,21 @@ export const isSelf = (host, selfs) => selfs.some((s) => host === s || host.ends
 export const isAllowed = (host, allow) =>
   allow.some((a) => (a.startsWith('*.') ? host.endsWith(a.slice(1)) : host === a));
 
+// Hosts that appear in bundled JS as namespaces, docs or error links, not as resources.
+const JS_NOISE = new Set(['www.w3.org', 'w3.org', 'react.dev', 'reactjs.org', 'fb.me', 'schema.org', 'example.com', 'example.org', 'www.example.com', 'github.com', 'developer.mozilla.org', 'www.eclipse.org', 'json-schema.org', 'localhost']);
+
 export function buildReport(scan, { dir, self = [], allow = [], strict = false }) {
   const selfs = self.map((s) => s.toLowerCase());
   const byHost = new Map();
   for (const f of scan.findings) {
     if (isSelf(f.host, selfs)) continue;
+    if (f.confidence === 'possible' && JS_NOISE.has(f.host)) continue;
     let h = byHost.get(f.host);
     if (!h) byHost.set(f.host, (h = { host: f.host, confidence: 'possible', allowed: isAllowed(f.host, allow), hint: hintFor(f.host), count: 0, files: [], examples: [] }));
     if (f.confidence === 'confident') h.confidence = 'confident';
     h.count++;
     if (!h.files.includes(f.file)) h.files.push(f.file);
-    if (h.examples.length < 3) h.examples.push({ file: f.file, line: f.line });
+    if (h.examples.length < 3 && !h.examples.some((e) => e.file === f.file && e.line === f.line)) h.examples.push({ file: f.file, line: f.line });
   }
   const hosts = [...byHost.values()].sort((a, b) => (a.host < b.host ? -1 : 1));
   const failing = hosts.filter((h) => !h.allowed && (h.confidence === 'confident' || strict)).map((h) => h.host);

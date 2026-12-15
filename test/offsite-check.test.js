@@ -174,3 +174,11 @@ test('cli: config wildcard allow and config self', () => {
   assert.equal(bad.code, 1);
   assert.match(bad.out, /1 new third-party host \(not in c\.json\): www\.youtube\.com/);
 });
+
+test('report: known JS noise hosts dropped, duplicate examples merged', () => {
+  const f = (host, line, confidence = 'possible') => ({ host, line, file: 'a.js', confidence });
+  const r = buildReport({ files: 1, findings: [f('www.w3.org', 1), f('react.dev', 2), f('cdn.x.example', 3), f('cdn.x.example', 3), f('www.w3.org', 4, 'confident')] }, { dir: '.' });
+  assert.deepEqual(r.hosts.map((h) => h.host), ['cdn.x.example', 'www.w3.org']);
+  assert.equal(r.hosts[0].count, 2);
+  assert.equal(r.hosts[0].examples.length, 1);
+});

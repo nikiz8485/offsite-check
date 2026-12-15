@@ -123,7 +123,7 @@ Parsing uses regular expressions and a small tag tokenizer, not a full HTML pars
 ## Limits
 
 - Static scan only. Requests made at runtime are not seen, for example scripts that a tag manager loads, or modules imported dynamically from JS.
-- JS detection is a heuristic. It finds URLs written as plain string literals; it will also report URLs that are never requested (such as XML namespaces) and miss URLs that are assembled in code. Protocol-relative URLs in JS are not detected.
+- JS detection is a heuristic. It finds URLs written as plain string literals; it will also report URLs that are never requested (a short built-in list drops common ones such as www.w3.org namespaces and react.dev error links) and miss URLs that are assembled in code. Protocol-relative URLs in JS are not detected.
 - Only the files in the folder are read. Remote CSS is not fetched, so fonts that a Google Fonts stylesheet pulls in are not followed.
 - The hints are short factual notes, not legal advice.
 - It does not check whether a consent banner exists or works.
