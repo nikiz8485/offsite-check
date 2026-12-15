@@ -1,0 +1,15 @@
+{
+  "name": "offsite-check",
+  "version": "0.1.0",
+  "description": "List third-party hosts a static site build loads resources from; fail CI on new ones.",
+  "type": "module",
+  "bin": { "offsite-check": "bin/offsite-check.js" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["privacy", "gdpr", "third-party", "cdn", "static-site", "ci", "audit"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/nikiz8485/offsite-check.git" },
+  "bugs": { "url": "https://github.com/nikiz8485/offsite-check/issues" },
+  "homepage": "https://github.com/nikiz8485/offsite-check#readme"
+}

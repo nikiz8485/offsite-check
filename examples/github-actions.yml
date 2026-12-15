@@ -1,0 +1,16 @@
+name: Third-party hosts
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  offsite-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Replace with your site's build step
+      - run: echo "build the site into dist/"
+      - run: npx offsite-check dist

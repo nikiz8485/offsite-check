@@ -1,0 +1,4 @@
+/* url(https://css-comment.example/x.png) */
+@import "https://css-import.example/base.css";
+body { background: url(../img/a.png); }
+@font-face { src: url('https://fonts.gstatic.com/s/inter.woff2'); }
